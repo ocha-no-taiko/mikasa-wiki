@@ -1,0 +1,3 @@
+<includeonly><div class="ambox ambox-notice" role="note"><div class="ambox-image">ⓘ</div><div class="ambox-text">'''この記事はフィクションです。'''三暈町、SUN、QSUT、たいよう団地、この事故をはじめ、記事に書かれた出来事はすべて架空のものです。実在の人物・団体・施設・出来事とは関係ありません。実在の地名や用語へのリンクは、説明のために日本語版ウィキペディアの記事を参照しています。</div></div></includeonly><noinclude>
+記事の冒頭に置く、フィクションであることの注意書き。<code><nowiki>{{架空}}</nowiki></code>
+</noinclude>

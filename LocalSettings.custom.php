@@ -9,6 +9,8 @@ $mikasaConfig = json_decode( file_get_contents( __DIR__ . '/config.json' ), true
 $mikasaSite = $mikasaConfig['site'];
 
 $wgSitename = $mikasaSite['name'];
+// 「Wikipedia:免責事項」などの名前空間もサイト名に合わせる
+$wgMetaNamespace = str_replace( ' ', '_', $mikasaSite['name'] );
 $wgLanguageCode = $mikasaSite['language'];
 $wgServer = 'http://localhost:' . $mikasaConfig['port'];
 $wgScriptPath = '';
@@ -17,6 +19,8 @@ $wgArticlePath = '/wiki/$1';
 wfLoadSkin( 'Vector' );
 $wgDefaultSkin = $mikasaSite['skin'];
 $wgVectorDefaultSidebarVisibleForAnonymousUser = true;
+// スマホでは画面幅に合わせる（既定は幅 1120px のパソコン表示を縮小）
+$wgVectorResponsive = true;
 
 foreach ( $mikasaConfig['extensions'] as $mikasaExt ) {
 	wfLoadExtension( $mikasaExt );
@@ -40,3 +44,8 @@ $wgGroupPermissions['user']['edit'] = true;
 $wgUseInstantCommons = false;
 $wgEnableUploads = false;
 $wgShowExceptionDetails = true;
+
+// 検索エンジンに載せない（config.json の public.noindex）
+if ( !empty( $mikasaConfig['public']['noindex'] ) ) {
+	$wgDefaultRobotPolicy = 'noindex,nofollow';
+}

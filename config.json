@@ -3,10 +3,10 @@
   "php": "/opt/homebrew/opt/php@8.4/bin/php",
   "port": 8091,
   "site": {
-    "name": "Wikipedia",
+    "name": "Hikagepedia",
     "language": "ja",
     "skin": "vector-2022",
-    "logo_wordmark": "ウィキペディア",
+    "logo_wordmark": "ヒカゲペディア",
     "logo_tagline": "フリー百科事典",
     "main_page": "三暈核融合施設事故"
   },
@@ -18,8 +18,13 @@
     "CategoryTree"
   ],
   "messages": {
-    "tagline": "出典: フリー百科事典『ウィキペディア（Wikipedia）』",
+    "tagline": "出典: フリー百科事典『ヒカゲペディア（Hikagepedia）』",
     "sitesubtitle": ""
   },
-  "edit_summary": "pages/ から取り込み"
+  "edit_summary": "pages/ から取り込み",
+  "public": {
+    "domain": "sun-incident-wiki.ocha-no-taiko.com",
+    "out_dir": "dist",
+    "noindex": true
+  }
 }

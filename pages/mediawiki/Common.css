@@ -54,3 +54,33 @@
 #siteSub {
 	display: block;
 }
+
+/* 記事冒頭の告知枠（{{架空}}） */
+.ambox {
+	display: flex;
+	align-items: center;
+	gap: 0.8em;
+	margin: 0 0 1em;
+	padding: 0.5em 0.8em;
+	border: 1px solid var(--border-color-base, #a2a9b1);
+	border-left: 10px solid #36c;
+	background-color: var(--background-color-neutral-subtle, #f8f9fa);
+	color: var(--color-base, #202122);
+	font-size: 0.9em;
+	line-height: 1.6;
+}
+.ambox-image {
+	flex: none;
+	font-size: 1.8em;
+	color: #36c;
+}
+.ambox-text {
+	flex: 1;
+}
+
+/* 公開用の静的ページ（JS なし）では、狭い画面だと目次が記事名の上に出るので隠す */
+@media screen and (max-width: 1119px) {
+	.client-nojs .vector-column-start {
+		display: none;
+	}
+}
