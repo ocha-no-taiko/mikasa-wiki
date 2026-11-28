@@ -1,0 +1,5 @@
+# wiki のデータベース・管理者パスワード（scripts/setup.sh で作り直せる）
+data/
+# setup.sh が config.json から作る
+assets/wordmark.svg
+.DS_Store

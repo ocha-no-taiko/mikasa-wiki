@@ -1,0 +1,25 @@
+{
+  "mediawiki_dir": "/Users/life_mac_12/Downloads/mediawiki-1.46.3",
+  "php": "/opt/homebrew/opt/php@8.4/bin/php",
+  "port": 8091,
+  "site": {
+    "name": "Wikipedia",
+    "language": "ja",
+    "skin": "vector-2022",
+    "logo_wordmark": "ウィキペディア",
+    "logo_tagline": "フリー百科事典",
+    "main_page": "三暈核融合施設事故"
+  },
+  "admin_user": "Admin",
+  "extensions": [
+    "ParserFunctions",
+    "Cite",
+    "TemplateStyles",
+    "CategoryTree"
+  ],
+  "messages": {
+    "tagline": "出典: フリー百科事典『ウィキペディア（Wikipedia）』",
+    "sitesubtitle": ""
+  },
+  "edit_summary": "pages/ から取り込み"
+}

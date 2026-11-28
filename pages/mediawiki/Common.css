@@ -1,0 +1,56 @@
+/* Wikipedia 風の見た目（情報ボックス・案内文） */
+.infobox {
+	float: right;
+	clear: right;
+	margin: 0.5em 0 0.5em 1em;
+	padding: 0.2em;
+	border: 1px solid var(--border-color-base, #a2a9b1);
+	background-color: var(--background-color-neutral-subtle, #f8f9fa);
+	color: var(--color-base, #202122);
+	font-size: 88%;
+	line-height: 1.5em;
+	border-spacing: 3px;
+}
+.infobox-title,
+.infobox > caption {
+	padding: 0.2em;
+	font-size: 125%;
+	font-weight: bold;
+	text-align: center;
+}
+.infobox th {
+	padding: 0.2em 0.4em;
+	text-align: left;
+	vertical-align: top;
+	white-space: nowrap;
+	background-color: var(--background-color-interactive, #eaecf0);
+}
+.infobox td {
+	padding: 0.2em 0.4em;
+	vertical-align: top;
+}
+.infobox-image {
+	text-align: center;
+}
+.infobox-caption {
+	font-size: 90%;
+	padding-top: 0.2em;
+}
+.hatnote {
+	font-style: normal;
+	padding-left: 1.6em;
+	margin-bottom: 0.5em;
+	font-size: 0.95em;
+}
+@media screen and (max-width: 640px) {
+	.infobox {
+		float: none;
+		width: 100% !important;
+		margin: 0 0 1em;
+	}
+}
+
+/* 記事名の下の「出典: フリー百科事典…」を出す（Vector 2022 は既定で隠す） */
+#siteSub {
+	display: block;
+}

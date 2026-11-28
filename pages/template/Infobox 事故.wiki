@@ -1,0 +1,30 @@
+<includeonly><table class="infobox" style="width:22em">
+<caption class="infobox-title">{{{名称|{{PAGENAME}}}}}</caption>
+{{#if:{{{画像|}}}|<tr><td colspan="2" class="infobox-image">[[File:{{{画像}}}|250px]]{{#if:{{{画像説明|}}}|<div class="infobox-caption">{{{画像説明}}}</div>}}</td></tr>}}
+{{#if:{{{日時|}}}|<tr><th scope="row">日時</th><td>{{{日時}}}</td></tr>}}
+{{#if:{{{場所|}}}|<tr><th scope="row">場所</th><td>{{{場所}}}</td></tr>}}
+{{#if:{{{運営主体|}}}|<tr><th scope="row">運営主体</th><td>{{{運営主体}}}</td></tr>}}
+{{#if:{{{死者|}}}|<tr><th scope="row">死者</th><td>{{{死者}}}</td></tr>}}
+{{#if:{{{負傷者|}}}|<tr><th scope="row">負傷者</th><td>{{{負傷者}}}</td></tr>}}
+{{#if:{{{避難|}}}|<tr><th scope="row">避難</th><td>{{{避難}}}</td></tr>}}
+{{#if:{{{放出|}}}|<tr><th scope="row">放出</th><td>{{{放出}}}</td></tr>}}
+{{#if:{{{INES|}}}|<tr><th scope="row">[[jawp:国際原子力事象評価尺度|INES]]</th><td>{{{INES}}}</td></tr>}}
+</table></includeonly><noinclude>
+事故の記事の右上に置く情報ボックス。空の項目は表示されない。
+
+<pre>
+{{Infobox 事故
+| 名称 =
+| 画像 =
+| 画像説明 =
+| 日時 =
+| 場所 =
+| 運営主体 =
+| 死者 =
+| 負傷者 =
+| 避難 =
+| 放出 =
+| INES =
+}}
+</pre>
+</noinclude>

@@ -1,0 +1,3 @@
+<includeonly><div role="note" class="hatnote">詳細は「[[{{{1}}}{{#if:{{{2|}}}|{{!}}{{{2}}}}}]]」を参照</div></includeonly><noinclude>
+節の頭に置く「詳細は〜を参照」の案内。<code><nowiki>{{main|記事名}}</nowiki></code>
+</noinclude>
