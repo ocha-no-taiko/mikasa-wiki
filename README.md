@@ -40,6 +40,7 @@ MediaWiki 本体はこのリポジトリに含めず、`config.json` の `mediaw
 | `router.php` | `php -S` 用。`/wiki/記事名` の URL と、トップから記事への転送 |
 | `scripts/export.py` | 公開用の書き出し（`export.sh` から呼ばれる） |
 | `docs/` | 書き出した公開用ページ（GitHub Pages の配信元。手で編集しない） |
+| `tasks/` | 手作業やほかのエージェントに渡す手順書（`cloudflare-dns-for-chrome.md` は Claude in Chrome 向けの DNS 設定） |
 
 ## 書き方の決まり
 
