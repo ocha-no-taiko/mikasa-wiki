@@ -4,7 +4,8 @@
 - CSS（load.php）と、その中の画像を <out_dir>/assets/ に保存してリンクを書き換える
 - JavaScript は外す（Vector 2022 は JS なしでも同じ見た目で表示できる）
 - 書き出さないページへのリンク（赤リンク・履歴・ログインなど）は、見た目を残してクリックできないようにする
-- public.noindex が true なら、検索エンジンに載せない指定（_headers）も付ける
+- GitHub Pages 用に CNAME（public.domain）と .nojekyll を置く
+- 検索エンジンに載せない指定は MediaWiki の <meta name="robots">（public.noindex）
 """
 import hashlib
 import json
@@ -133,8 +134,9 @@ def main():
 
     (OUT / "index.html").write_text(html, encoding="utf-8")
 
-    if CONF["public"].get("noindex"):
-        (OUT / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n")
+    # GitHub Pages: 独自ドメインと、Jekyll を通さない指定（書き出しのたびに消えないようここで作る）
+    (OUT / "CNAME").write_text(DOMAIN + "\n")
+    (OUT / ".nojekyll").write_text("")
 
     leftover = sorted(set(re.findall(r'(?:href|src)="(/(?!assets/|#|")[^"]*)"', html)))
     print(f"書き出し: {OUT}（{sum(1 for _ in OUT.rglob('*') if _.is_file())} ファイル）")

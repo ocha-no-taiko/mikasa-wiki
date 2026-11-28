@@ -24,7 +24,7 @@
   "edit_summary": "pages/ から取り込み",
   "public": {
     "domain": "sun-incident-wiki.ocha-no-taiko.com",
-    "out_dir": "dist",
+    "out_dir": "docs",
     "noindex": true
   }
 }

@@ -1,7 +1,7 @@
 # mikasa-wiki
 
 架空の記事「三暈核融合施設事故」を、手元の MediaWiki で Wikipedia 風に表示するための設定と記事データ。
-公開版は架空の百科事典「ヒカゲペディア（Hikagepedia）」として https://sun-incident-wiki.ocha-no-taiko.com/ に置く（`dist/` を Cloudflare Pages が配信）。
+公開版は架空の百科事典「ヒカゲペディア（Hikagepedia）」として https://sun-incident-wiki.ocha-no-taiko.com/ に置く（`docs/` を GitHub Pages が配信し、DNS は Cloudflare）。
 MediaWiki 本体はこのリポジトリに含めず、`config.json` の `mediawiki_dir` で指す。
 
 ## 必要なもの
@@ -15,16 +15,16 @@ MediaWiki 本体はこのリポジトリに含めず、`config.json` の `mediaw
 ./scripts/setup.sh   # 初回：SQLite でインストールし、追加設定をつなぎ、記事を取り込む（何度実行してもよい）
 ./scripts/serve.sh   # http://localhost:8091/ で開く
 ./scripts/import.sh  # 記事やテンプレートを書き換えたあとに反映する
-./scripts/export.sh  # 公開用の静的ページを dist/ に書き出す（wiki が止まっていれば一時的に起動する）
+./scripts/export.sh  # 公開用の静的ページを docs/ に書き出す（wiki が止まっていれば一時的に起動する）
 ```
 
 ### 公開の手順
 
 1. 記事を直したら `./scripts/import.sh` → `./scripts/export.sh`
-2. `dist/` ごとコミットして main に push すると、Cloudflare Pages が配信し直す
+2. `docs/` ごとコミットして main に push すると、GitHub Pages が配信し直す
 
-`dist/` は記事1本と CSS・アイコンだけの静的ページ。JavaScript は外し、書き出していないページ（赤リンク・履歴・ログインなど）へのリンクはクリックできないようにしている。
-`config.json` の `public.noindex` が true のあいだは、検索エンジンに載せない（`<meta name="robots">` と `_headers`）。
+`docs/` は記事1本と CSS・アイコンだけの静的ページ。JavaScript は外し、書き出していないページ（赤リンク・履歴・ログインなど）へのリンクはクリックできないようにしている。
+`config.json` の `public.noindex` が true のあいだは、検索エンジンに載せない（`<meta name="robots">`）。`docs/CNAME`（独自ドメイン）と `.nojekyll` も書き出しのたびに作り直す。
 
 管理者のパスワードは `data/admin-password.txt`（Git には入れない）。
 
@@ -39,7 +39,7 @@ MediaWiki 本体はこのリポジトリに含めず、`config.json` の `mediaw
 | `LocalSettings.custom.php` | `config.json` を読む追加設定。MediaWiki の `LocalSettings.php` の末尾から読み込まれる |
 | `router.php` | `php -S` 用。`/wiki/記事名` の URL と、トップから記事への転送 |
 | `scripts/export.py` | 公開用の書き出し（`export.sh` から呼ばれる） |
-| `dist/` | 書き出した公開用ページ（Cloudflare Pages の出力先。手で編集しない） |
+| `docs/` | 書き出した公開用ページ（GitHub Pages の配信元。手で編集しない） |
 
 ## 書き方の決まり
 
