@@ -1,5 +1,5 @@
 #!/bin/bash
-# 公開用の静的ページを config.json の public.out_dir（dist/）に書き出す。
+# 公開用の静的ページを config.json の public.out_dir（docs/）に書き出す。
 # wiki が起動していなければ、書き出しのあいだだけ起動する。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
